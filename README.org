@@ -1,0 +1,30 @@
+#+TITLE: untitled-shooter
+
+A Space Invaders-style shooter written in C++17 with [[https://www.raylib.com][raylib]], made for WSU CptS 122 Programming Assignment 9. We develop it on Apple Silicon Macs with Nix, and premake generates the Visual Studio solution that it is graded with on Windows.
+
+* Layout
+#+begin_src sh :results output verbatim :exports results
+git ls-files | tree --fromfile --dirsfirst --noreport
+#+end_src
+
+#+RESULTS:
+: .
+: ├── include
+: ├── src
+: ├── tests
+: ├── flake.lock
+: ├── flake.nix
+: ├── justfile
+: └── premake5.lua
+
+* Flake inputs
+#+begin_src sh :results output verbatim :exports results
+nix flake metadata 2>/dev/null | perl -pe 's/\e\[[0-9;]*m//g' | sed -n '/^Inputs:/,$p'
+#+end_src
+
+#+RESULTS:
+: Inputs:
+: ├───git-hooks: github:cachix/git-hooks.nix/26f3f17 (2026-11-27 01:25:16)
+: │   ├───flake-compat: github:NixOS/flake-compat/5edf11c (2025-12-29 20:24:17)
+: │   └───nixpkgs follows input 'nixpkgs'
+: └───nixpkgs: github:NixOS/nixpkgs/1916008 (2026-11-30 15:28:41)

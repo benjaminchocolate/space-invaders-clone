@@ -1,16 +1,16 @@
 default:
     @just --list
 
-_make config:
+_make config *targets:
     premake5 gmake
-    make -C build config={{ config }} -j
+    make -C build config={{ config }} -j {{ targets }}
 
 build: (_make "debug")
 
-run: build
+run: (_make "debug" "game")
     ./bin/Debug/game
 
-test: build
+test: (_make "debug" "tests")
     ./bin/Debug/tests
 
 release: (_make "release")

@@ -1,0 +1,42 @@
+name: check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+      - run: nix develop -c just release
+      - run: nix develop -c just test
+      - run: nix develop -c just gen-vs
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vs-solution
+          path: |
+            .
+            !.git
+            !bin
+            !obj
+            !build
+
+  windows:
+    needs: mac
+    runs-on: windows-2025-vs2026
+    strategy:
+      matrix:
+        config: [Debug, Release]
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: vs-solution
+      - uses: microsoft/setup-msbuild@v3
+      - run: msbuild (Get-ChildItem vs/*.sln*).FullName -m -p:Configuration=${{ matrix.config }} -p:Platform=x64
+      - run: bin/${{ matrix.config }}/tests.exe

@@ -1,0 +1,10 @@
+/bin/
+/obj/
+/build/
+/vs/
+/vendor/
+.DS_Store
+.vs/
+*.user
+/.direnv/
+/.pre-commit-config.yaml

@@ -41,10 +41,15 @@ local function app()
   warnings "Extra"
   debugdir "."
   includedirs { "include" }
-  links { "raylib" }
   if vs then
     externalincludedirs { "vendor/raylib/src" }
-    links { "winmm", "gdi32", "opengl32", "user32", "shell32" }
+    -- raylib.lib must be linked before user32.lib, since both define
+    -- CloseWindow. A project link would put it last, so name the file.
+    dependson { "raylib" }
+    libdirs { "bin/%{cfg.buildcfg}" }
+    links { "raylib.lib", "winmm", "gdi32", "opengl32", "user32", "shell32" }
+  else
+    links { "raylib" }
   end
 end
 

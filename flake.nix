@@ -31,7 +31,7 @@
       devShells.${system}.default = pkgs.mkShell {
         # Also tell clangd where raylib and the other Nix headers are.
         shellHook = hooks.shellHook + ''
-          printf '%s\n' -std=c++17 -Iinclude $NIX_CFLAGS_COMPILE > compile_flags.txt
+          printf '%s\n' -std=c++23 -Iinclude $NIX_CFLAGS_COMPILE > compile_flags.txt
         '';
         packages = [
           pkgs.clang-tools

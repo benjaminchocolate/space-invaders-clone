@@ -37,7 +37,7 @@ end
 local function app()
   kind "ConsoleApp"
   language "C++"
-  cppdialect "C++17"
+  cppdialect "C++23"
   warnings "Extra"
   debugdir "."
   includedirs { "include" }

@@ -8,3 +8,4 @@
 *.user
 /.direnv/
 /.pre-commit-config.yaml
+/compile_flags.txt

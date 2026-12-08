@@ -29,7 +29,10 @@
       checks.${system}.pre-commit = hooks;
 
       devShells.${system}.default = pkgs.mkShell {
-        inherit (hooks) shellHook;
+        # Also tell clangd where raylib and the other Nix headers are.
+        shellHook = hooks.shellHook + ''
+          printf '%s\n' -std=c++17 -Iinclude $NIX_CFLAGS_COMPILE > compile_flags.txt
+        '';
         packages = [
           pkgs.clang-tools
           pkgs.gnumake

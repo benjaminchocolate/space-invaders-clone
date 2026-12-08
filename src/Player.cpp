@@ -41,14 +41,17 @@ int main(void)
                  screenHeight - tex.height - 20.0f};
 
   // Main game loop
-  while (!WindowShouldClose())  // Detect window close button or ESC key
+
+  while (!WindowShouldClose())
   {
     if (IsKeyDown(KEY_RIGHT)) pos.x += 2.0f;
     if (IsKeyDown(KEY_LEFT)) pos.x -= 2.0f;
 
-    // keep on screen
+    // follow the real window size
+    pos.y = GetScreenHeight() - tex.height - 20.0f;
     if (pos.x < 0) pos.x = 0;
-    if (pos.x > screenWidth - tex.width) pos.x = screenWidth - tex.width;
+    if (pos.x > GetScreenWidth() - tex.width)
+      pos.x = GetScreenWidth() - tex.width;
 
     BeginDrawing();
     ClearBackground(RAYWHITE);

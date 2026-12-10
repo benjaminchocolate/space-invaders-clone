@@ -5,17 +5,23 @@ Entity::Entity(raylib::Vector2 position, raylib::Vector2 size)
 {
 }
 
-// Getters
 raylib::Vector2 Entity::getPosition() const { return position; }
-bool Entity::isAlive() const { return this->alive; }
+
+void Entity::setPosition(raylib::Vector2 position)
+{
+  this->position = position;
+}
+
 raylib::Rectangle Entity::getBounds() const
 {
   return raylib::Rectangle(position, size);
 }
 
-// Setters
-void Entity::setPosition(raylib::Vector2 newPosition)
+bool Entity::collidesWith(const Entity& other) const
 {
-  this->position = newPosition;
+  return getBounds().CheckCollision(other.getBounds());
 }
-void Entity::kill() { this->alive = false; }
+
+bool Entity::isAlive() const { return alive; }
+
+void Entity::kill() { alive = false; }

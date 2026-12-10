@@ -1,6 +1,6 @@
 #pragma once
 
-#include "raylib-cpp.hpp"
+#include "raylib-cpp.hpp"  // IWYU pragma: keep
 
 class Entity
 {
@@ -8,20 +8,18 @@ class Entity
   Entity(raylib::Vector2 position, raylib::Vector2 size);
   virtual ~Entity() = default;
 
-  // Getters
-  raylib::Vector2 getPosition() const;
-  bool isAlive() const;
-  raylib::Rectangle getBounds() const;
-
-  // Setters
-
-  void setPosition(raylib::Vector2 position);
-  void kill();
-
   virtual void draw() const = 0;
+
+  raylib::Vector2 getPosition() const;
+  void setPosition(raylib::Vector2 position);
+  raylib::Rectangle getBounds() const;
+  bool collidesWith(const Entity& other) const;
+
+  bool isAlive() const;
+  void kill();
 
  private:
   raylib::Vector2 position;
   raylib::Vector2 size;
-  bool alive = true;  // I want to change the name of this
+  bool alive = true;
 };

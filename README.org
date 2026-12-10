@@ -13,14 +13,20 @@ git ls-files | tree --fromfile --dirsfirst --noreport
 #+RESULTS:
 : .
 : ├── assets
-: │   ├── extra.png
+: │   ├── background.jpg
 : │   ├── green.png
+: │   ├── music.mp3
 : │   ├── player.png
 : │   ├── red.png
 : │   └── yellow.png
 : ├── include
-: │   └── Player.h
+: │   ├── Entity.h
+: │   ├── Laser.h
+: │   └── Sprite.h
 : ├── src
+: │   ├── Entity.cpp
+: │   ├── Laser.cpp
+: │   ├── Sprite.cpp
 : │   └── main.cpp
 : ├── tests
 : │   └── main.cpp

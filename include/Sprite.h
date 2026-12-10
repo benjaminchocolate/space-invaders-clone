@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Entity.h"
-#include "raylib-cpp.hpp"
+#include "raylib-cpp.hpp"  // IWYU pragma: keep
 
 class Sprite : public Entity
 {

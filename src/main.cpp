@@ -17,13 +17,13 @@ int main()
     window.SetIcon(icon);
   }
 
-  struct Texture
+  struct Textures
   {
     raylib::Texture2D green{"assets/green.png"};
     raylib::Texture2D red{"assets/red.png"};
     raylib::Texture2D player{"assets/player.png"};
     raylib::Texture2D yellow{"assets/yellow.png"};
-  } texture;
+  } textures;
 
   raylib::Texture2D tex("assets/player.png");
 

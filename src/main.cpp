@@ -95,23 +95,9 @@ int main()
   std::vector<Laser> bombs;
   float bombTimer = bombInterval;
 
-  // Start audio last. If there is no sound device (e.g. a VM), play without
-  // music instead of throwing: an empty Music ignores Play() and Update().
-  raylib::AudioDevice audio(true);
-  raylib::Music music;
-  InitAudioDevice();
-  if (audio.IsReady())
-  {
-    music.Load("assets/music.mp3");
-    music.SetVolume(1.2f);
-    music.Play();
-  }
-
   while (!window.ShouldClose())
   {
     float dt = window.GetFrameTime();
-
-    music.Update();
 
     // Update
     if (!player.isAlive())

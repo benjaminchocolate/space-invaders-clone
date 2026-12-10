@@ -1,43 +1,43 @@
-#include "raylib.h"
+#include <algorithm>
 
-int main(void)
+#include "raylib-cpp.hpp"
+
+int main()
 {
-  const int screenWidth = 1920;
-  const int screenHeight = 1080;
+  constexpr int screenWidth = 1920;
+  constexpr int screenHeight = 1080;
 
-  SetConfigFlags(FLAG_WINDOW_RESIZABLE);
-  InitWindow(screenWidth, screenHeight, "Untitled Shooter");
-  SetTargetFPS(240);
+  // RAII: the window closes and the texture unloads when they go out of scope.
+  raylib::Window window(screenWidth, screenHeight, "Untitled Shooter",
+                        FLAG_WINDOW_RESIZABLE);
+  window.SetTargetFPS(240);
 
-  Image icon = LoadImage("red.png");
-  SetWindowIcon(icon);
-  UnloadImage(icon);
+  {
+    raylib::Image icon("red.png");
+    window.SetIcon(icon);
+  }
 
-  Texture2D tex = LoadTexture("assets/player.png");
+  raylib::Texture2D tex("assets/player.png");
 
-  Vector2 pos = {(screenWidth - tex.width) / 2.0f,
-                 screenHeight - tex.height - 20.0f};
+  raylib::Vector2 pos{(screenWidth - tex.width) / 2.0f,
+                      screenHeight - tex.height - 20.0f};
 
-  while (!WindowShouldClose())
+  while (!window.ShouldClose())
   {
     if (IsKeyDown(KEY_RIGHT)) pos.x += 2.0f;
     if (IsKeyDown(KEY_LEFT)) pos.x -= 2.0f;
 
     // follow the real window size
-    pos.y = GetScreenHeight() - tex.height - 20.0f;
-    if (pos.x < 0) pos.x = 0;
-    if (pos.x > GetScreenWidth() - tex.width)
-      pos.x = GetScreenWidth() - tex.width;
+    pos.y = window.GetHeight() - tex.height - 20.0f;
+    pos.x = std::clamp(pos.x, 0.0f,
+                       static_cast<float>(window.GetWidth() - tex.width));
 
-    BeginDrawing();
-    ClearBackground(BLACK);
-    DrawText("Score", 10, 10, 20, RAYWHITE);
-    DrawTextureV(tex, pos, WHITE);
-    EndDrawing();
+    window.BeginDrawing();
+    window.ClearBackground(raylib::Color::Black());
+    raylib::DrawText("Score", 10, 10, 20, raylib::Color::RayWhite());
+    tex.Draw(pos);
+    window.EndDrawing();
   }
-
-  UnloadTexture(tex);
-  CloseWindow();  // Close window and OpenGL context
 
   return 0;
 }

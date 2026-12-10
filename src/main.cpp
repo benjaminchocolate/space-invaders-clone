@@ -30,8 +30,16 @@ int main()
   raylib::Vector2 pos{(screenWidth - tex.width) / 2.0f,
                       screenHeight - tex.height - 20.0f};
 
+  raylib::AudioDevice audio;
+
+  raylib::Music music("assets/music.mp3");
+  music.SetVolume(0.8f);
+  music.Play();
+
   while (!window.ShouldClose())
   {
+    music.Update();
+
     if (IsKeyDown(KEY_RIGHT)) pos.x += 2.0f;
     if (IsKeyDown(KEY_LEFT)) pos.x -= 2.0f;
 

@@ -40,14 +40,9 @@ int main()
   raylib::RenderTexture2D canvas(gameWidth, gameHeight);
   SetTextureFilter(canvas.texture, TEXTURE_FILTER_BILINEAR);
 
-  raylib::AudioDevice audio;
-  raylib::Music music("assets/music.mp3");
-  music.SetVolume(1.2f);
-  music.Play();
-
   struct Textures
   {
-    raylib::Texture2D background{"assets/background.jpg"};
+    raylib::Texture2D background{"assets/background.png"};
     raylib::Texture2D green{"assets/green.png"};
     raylib::Texture2D red{"assets/red.png"};
     raylib::Texture2D player{"assets/player.png"};
@@ -99,6 +94,18 @@ int main()
   std::vector<Laser> lasers;
   std::vector<Laser> bombs;
   float bombTimer = bombInterval;
+
+  // Start audio last. If there is no sound device (e.g. a VM), play without
+  // music instead of throwing: an empty Music ignores Play() and Update().
+  raylib::AudioDevice audio(true);
+  raylib::Music music;
+  InitAudioDevice();
+  if (audio.IsReady())
+  {
+    music.Load("assets/music.mp3");
+    music.SetVolume(1.2f);
+    music.Play();
+  }
 
   while (!window.ShouldClose())
   {

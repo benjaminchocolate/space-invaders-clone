@@ -1,15 +1,21 @@
 #include "Entity.h"
 
-Entity::Entity(const raylib::Texture2D& texture, raylib::Vector2 position)
-    : texture(texture), position(position)
+Entity::Entity(raylib::Vector2 position, raylib::Vector2 size)
+    : position(position), size(size)
 {
 }
 
-const raylib::Texture2D& Entity::getTexture() const { return texture; }
-
+// Getters
 raylib::Vector2 Entity::getPosition() const { return position; }
-
-void Entity::setPosition(raylib::Vector2 position)
+bool Entity::isAlive() const { return this->alive; }
+raylib::Rectangle Entity::getBounds() const
 {
-  this->position = position;
+  return raylib::Rectangle(position, size);
 }
+
+// Setters
+void Entity::setPosition(raylib::Vector2 newPosition)
+{
+  this->position = newPosition;
+}
+void Entity::kill() { this->alive = false; }

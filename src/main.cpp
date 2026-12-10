@@ -1,5 +1,7 @@
 #include <algorithm>
+#include <vector>
 
+#include "Laser.h"
 #include "Sprite.h"
 #include "raylib-cpp.hpp"
 
@@ -49,6 +51,8 @@ int main()
 
   constexpr float playerSpeed = 480.0f;  // pixels per second
 
+  std::vector<Laser> lasers;
+
   while (!window.ShouldClose())
   {
     // Seconds since the last frame. Multiply speeds by it so the game runs
@@ -65,6 +69,27 @@ int main()
 
     player.setPosition(pos);
 
+    for (Laser& laser : lasers)
+    {
+      laser.update(dt);
+    }
+
+    // Remove lasers that have left the top of the screen.
+    std::erase_if(lasers,
+                  [](const Laser& laser)
+                  {
+                    const auto bounds = laser.getBounds();
+                    return bounds.y + bounds.height < 0.0f;
+                  });
+
+    // Only one shot may be on screen.
+    if (IsKeyDown(KEY_SPACE) && lasers.empty())
+    {
+      const auto bounds = player.getBounds();
+      lasers.emplace_back(raylib::Vector2{bounds.x + bounds.width / 2.0f - 2.5f,
+                                          bounds.y - 15.0f});
+    }
+
     // 1. Draw the game onto the canvas, in game coordinates.
     canvas.BeginMode();
     raylib::Color::Black().ClearBackground();
@@ -74,6 +99,10 @@ int main()
         raylib::Color::White().Fade(0.5f));  // 0 = invisible, 1 = full
     raylib::DrawText("Score:", 20, 20, 40, raylib::Color::RayWhite());
     player.draw();
+    for (const Laser& laser : lasers)
+    {
+      laser.draw();
+    }
     canvas.EndMode();
 
     // 2. Scale the canvas to fit the window, keeping its shape. The leftover

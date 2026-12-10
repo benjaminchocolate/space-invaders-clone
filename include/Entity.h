@@ -10,7 +10,7 @@ class Entity
   const raylib::Texture2D& getTexture() const;
   raylib::Vector2 getPosition() const;
 
-  void raylib::Vector2 setPosition(raylib::Vector2 position);
+  void setPosition(raylib::Vector2 position);
 
  private:
   const raylib::Texture2D& texture;

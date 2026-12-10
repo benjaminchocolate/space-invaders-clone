@@ -13,7 +13,7 @@ int main()
   window.SetTargetFPS(240);
 
   {
-    raylib::Image icon("red.png");
+    raylib::Image icon("assets/red.png");
     window.SetIcon(icon);
   }
 

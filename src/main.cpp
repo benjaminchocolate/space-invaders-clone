@@ -1,5 +1,6 @@
 #include <algorithm>
 
+#include "Sprite.h"
 #include "raylib-cpp.hpp"
 
 int main()
@@ -27,10 +28,9 @@ int main()
     raylib::Texture2D yellow{"assets/yellow.png"};
   } textures;
 
-  raylib::Texture2D tex("assets/player.png");
-
-  raylib::Vector2 pos{(screenWidth - tex.width) / 2.0f,
-                      screenHeight - tex.height - 20.0f};
+  raylib::Vector2 pos{(screenWidth - textures.player.width) / 2.0f,
+                      screenHeight - textures.player.height - 20.0f};
+  Sprite player(pos, textures.player);
 
   raylib::AudioDevice audio;
 
@@ -46,14 +46,17 @@ int main()
     if (IsKeyDown(KEY_LEFT)) pos.x -= 2.0f;
 
     // follow the real window size
-    pos.y = window.GetHeight() - tex.height - 20.0f;
-    pos.x = std::clamp(pos.x, 0.0f,
-                       static_cast<float>(window.GetWidth() - tex.width));
+    pos.y = window.GetHeight() - textures.player.height - 20.0f;
+    pos.x = std::clamp(
+        pos.x, 0.0f,
+        static_cast<float>(window.GetWidth() - textures.player.width));
+
+    player.setPosition(pos);
 
     window.BeginDrawing();
     window.ClearBackground(raylib::Color::Black());
     raylib::DrawText("Score:", 10, 10, 20, raylib::Color::RayWhite());
-    tex.Draw(pos);
+    player.draw();
     window.EndDrawing();
   }
 

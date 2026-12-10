@@ -5,7 +5,7 @@
 
 int main()
 {
-  raylib::Image background("assets/background.jpg");
+  // raylib::Image background("assets/background.jpg");
 
   constexpr int screenWidth = 1920;
   constexpr int screenHeight = 1080;

@@ -5,15 +5,23 @@
 class Entity
 {
  public:
-  Entity(const raylib::Texture2D& texture, raylib::Vector2 position);
+  Entity(raylib::Vector2 position, raylib::Vector2 size);
+  virtual ~Entity() = default;
 
-  const raylib::Texture2D& getTexture() const;
+  // Getters
   raylib::Vector2 getPosition() const;
+  bool isAlive() const;
+  raylib::Rectangle getBounds() const;
+
+  // Setters
 
   void setPosition(raylib::Vector2 position);
+  void kill();
+
+  virtual void draw() const = 0;
 
  private:
-  const raylib::Texture2D& texture;
   raylib::Vector2 position;
-  // add is alive?
+  raylib::Vector2 size;
+  bool alive = true;  // I want to change the name of this
 };

@@ -17,6 +17,15 @@ int main()
     window.SetIcon(icon);
   }
 
+  struct textures
+  {
+    raylib::texture2D* green("assets/green.png");
+    raylib::texture2D* red("assets/red.png");
+    raylib::texture2D* players("assets/player.png");
+    raylib::textrue2D* yellow("assets/yellow.png");
+
+  } Textures;
+
   raylib::Texture2D tex("assets/player.png");
 
   raylib::Vector2 pos{(screenWidth - tex.width) / 2.0f,
@@ -34,7 +43,7 @@ int main()
 
     window.BeginDrawing();
     window.ClearBackground(raylib::Color::Black());
-    raylib::DrawText("Score", 10, 10, 20, raylib::Color::RayWhite());
+    raylib::DrawText("Score:", 10, 10, 20, raylib::Color::RayWhite());
     tex.Draw(pos);
     window.EndDrawing();
   }

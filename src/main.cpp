@@ -5,15 +5,18 @@
 
 int main()
 {
-  // raylib::Image background("assets/background.jpg");
-
-  constexpr int screenWidth = 1920;
-  constexpr int screenHeight = 1080;
+  // The game always plays at this size. Each frame it is drawn onto `canvas`,
+  // which is then scaled to fit the window, so the window's size never
+  // changes the game itself.
+  constexpr int gameWidth = 1920;
+  constexpr int gameHeight = 1080;
 
   // RAII: the window closes and the texture unloads when they go out of scope.
-  raylib::Window window(screenWidth, screenHeight, "Untitled Shooter",
-                        FLAG_WINDOW_RESIZABLE);
+  // Open smaller than the game so it fits on a laptop screen; resizing is fine.
+  raylib::Window window(1280, 720, "Untitled Shooter", FLAG_WINDOW_RESIZABLE);
   window.SetTargetFPS(240);
+
+  raylib::RenderTexture2D canvas(gameWidth, gameHeight);
 
   {
     raylib::Image icon("assets/red.png");
@@ -35,37 +38,47 @@ int main()
   music.SetVolume(0.8f);
   music.Play();
 
-  raylib::Vector2 pos{(screenWidth - textures.player.width) / 2.0f,
-                      screenHeight - textures.player.height - 20.0f};
+  raylib::Vector2 pos{(gameWidth - textures.player.width) / 2.0f,
+                      gameHeight - textures.player.height - 20.0f};
   Sprite player(pos, textures.player);
 
   while (!window.ShouldClose())
   {
-    textures.background.Draw(
-        raylib::Rectangle(textures.background.GetSize()),  // the whole image
-        raylib::Rectangle(0, 0, window.GetWidth(),
-                          window.GetHeight()),  // the whole window
-        {0, 0}, 0.0f,
-        raylib::Color::White().Fade(
-            0.1f));  // 0 = invisible, 1 = full brightness
-
     music.Update();
 
     if (IsKeyDown(KEY_RIGHT)) pos.x += 2.0f;
     if (IsKeyDown(KEY_LEFT)) pos.x -= 2.0f;
 
-    // follow the real window size
-    pos.y = window.GetHeight() - textures.player.height - 20.0f;
-    pos.x = std::clamp(
-        pos.x, 0.0f,
-        static_cast<float>(window.GetWidth() - textures.player.width));
+    pos.x = std::clamp(pos.x, 0.0f,
+                       static_cast<float>(gameWidth - textures.player.width));
 
     player.setPosition(pos);
 
-    window.BeginDrawing();
-    window.ClearBackground(raylib::Color::Black());
+    // 1. Draw the game onto the canvas, in game coordinates.
+    canvas.BeginMode();
+    raylib::Color::Black().ClearBackground();
+    textures.background.Draw(
+        raylib::Rectangle(textures.background.GetSize()),
+        raylib::Rectangle(0, 0, gameWidth, gameHeight), {0, 0}, 0.0f,
+        raylib::Color::White().Fade(0.1f));  // 0 = invisible, 1 = full
     raylib::DrawText("Score:", 10, 10, 20, raylib::Color::RayWhite());
     player.draw();
+    canvas.EndMode();
+
+    // 2. Scale the canvas to fit the window, keeping its shape. The leftover
+    //    space stays black.
+    float scale = std::min(window.GetWidth() / float(gameWidth),
+                           window.GetHeight() / float(gameHeight));
+    raylib::Rectangle fit((window.GetWidth() - gameWidth * scale) / 2,
+                          (window.GetHeight() - gameHeight * scale) / 2,
+                          gameWidth * scale, gameHeight * scale);
+
+    window.BeginDrawing();
+    window.ClearBackground(raylib::Color::Black());
+    // OpenGL stores render textures upside down, so flip it with a negative
+    // height.
+    canvas.GetTexture().Draw(raylib::Rectangle(0, 0, gameWidth, -gameHeight),
+                             fit, {0, 0}, 0.0f, raylib::Color::White());
     window.EndDrawing();
   }
 

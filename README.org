@@ -1,9 +1,9 @@
-#+TITLE: untitled-shooter
+#+TITLE: space-invaders-clone
 
 A Space Invaders-style shooter written in C++23 with [[https://www.raylib.com][raylib]] and [[https://github.com/RobLoach/raylib-cpp][raylib-cpp]], made for WSU CptS 122 Programming Assignment 9. We develop it on Apple Silicon Macs with Nix, and premake generates the Visual Studio solution that it is graded with on Windows.
 
 * Visual Studio
-CI builds the Visual Studio solution on every push to =main= and publishes it as the [[https://github.com/benjaminchocolate/untitled-shooter/releases/tag/latest][latest release]], once it builds and passes its tests on Windows. Download [[https://github.com/benjaminchocolate/untitled-shooter/releases/download/latest/untitled-shooter.zip][untitled-shooter.zip]], unzip it, and open =vs/untitled-shooter.slnx= in Visual Studio 2026. raylib and raylib-cpp are included, so nothing else needs to be installed.
+CI builds the Visual Studio solution on every push to =main= and publishes it as the [[https://github.com/benjaminchocolate/space-invaders-clone/releases/tag/latest][latest release]], once it builds and passes its tests on Windows. Download [[https://github.com/benjaminchocolate/space-invaders-clone/releases/download/latest/space-invaders-clone.zip][space-invaders-clone.zip]], unzip it, and open =vs/space-invaders-clone.slnx= in Visual Studio 2026. raylib and raylib-cpp are included, so nothing else needs to be installed.
 
 * Layout
 #+begin_src sh :results output verbatim :exports results

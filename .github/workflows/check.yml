@@ -55,16 +55,16 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: vs-solution
-          path: untitled-shooter
-      - run: zip -qr untitled-shooter.zip untitled-shooter
+          path: space-invaders-clone
+      - run: zip -qr space-invaders-clone.zip space-invaders-clone
       - run: |
           gh release delete latest --cleanup-tag --yes --repo "$GITHUB_REPOSITORY" || true
-          gh release create latest untitled-shooter.zip --repo "$GITHUB_REPOSITORY" \
+          gh release create latest space-invaders-clone.zip --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" --prerelease --title "Latest build" --notes "$NOTES"
         env:
           GH_TOKEN: ${{ github.token }}
           NOTES: |
-            **For grading:** download `untitled-shooter.zip` below, unzip it, and open `vs/untitled-shooter.slnx` in Visual Studio 2026. Press F5 to build and run the game.
+            **For grading:** download `space-invaders-clone.zip` below, unzip it, and open `vs/space-invaders-clone.slnx` in Visual Studio 2026. Press F5 to build and run the game.
 
             raylib and raylib-cpp are included in the zip, so nothing else needs to be installed.
 

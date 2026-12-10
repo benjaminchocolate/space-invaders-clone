@@ -3,7 +3,7 @@ local vs = _ACTION and _ACTION:startswith "vs"
 -- Each scope (workspace, filter, project) sits in a do ... end block. It changes
 -- nothing for premake, but it lets stylua keep the indentation that shows scope.
 
-workspace "untitled-shooter"
+workspace "space-invaders-clone"
 do
   location(vs and "vs" or "build")
   configurations { "Debug", "Release" }

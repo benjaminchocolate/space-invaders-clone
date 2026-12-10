@@ -27,7 +27,7 @@ void drawScaled(const raylib::RenderTexture2D& canvas,
 
 int main()
 {
-  raylib::Window window(1280, 720, "Untitled Shooter",
+  raylib::Window window(1280, 720, "Space Invaders Clone",
                         FLAG_WINDOW_RESIZABLE | FLAG_VSYNC_HINT);
   window.SetTargetFPS(GetMonitorRefreshRate(GetCurrentMonitor()));
   {

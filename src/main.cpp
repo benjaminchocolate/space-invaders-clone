@@ -13,10 +13,15 @@ int main()
 
   // RAII: the window closes and the texture unloads when they go out of scope.
   // Open smaller than the game so it fits on a laptop screen; resizing is fine.
-  raylib::Window window(1280, 720, "Untitled Shooter", FLAG_WINDOW_RESIZABLE);
-  window.SetTargetFPS(240);
+  raylib::Window window(1280, 720, "Untitled Shooter",
+                        FLAG_WINDOW_RESIZABLE | FLAG_VSYNC_HINT);
+  // VSync is only a hint the driver may ignore, so also cap at the display's
+  // refresh rate.
+  window.SetTargetFPS(GetMonitorRefreshRate(GetCurrentMonitor()));
 
   raylib::RenderTexture2D canvas(gameWidth, gameHeight);
+  // Smooth the canvas when it is scaled, so thin lines like text stay even.
+  SetTextureFilter(canvas.texture, TEXTURE_FILTER_BILINEAR);
 
   {
     raylib::Image icon("assets/red.png");
@@ -35,19 +40,25 @@ int main()
   raylib::AudioDevice audio;
 
   raylib::Music music("assets/music.mp3");
-  music.SetVolume(0.8f);
+  music.SetVolume(1.2f);
   music.Play();
 
   raylib::Vector2 pos{(gameWidth - textures.player.width) / 2.0f,
                       gameHeight - textures.player.height - 20.0f};
   Sprite player(pos, textures.player);
 
+  constexpr float playerSpeed = 480.0f;  // pixels per second
+
   while (!window.ShouldClose())
   {
+    // Seconds since the last frame. Multiply speeds by it so the game runs
+    // at the same speed at any frame rate.
+    float dt = window.GetFrameTime();
+
     music.Update();
 
-    if (IsKeyDown(KEY_RIGHT)) pos.x += 2.0f;
-    if (IsKeyDown(KEY_LEFT)) pos.x -= 2.0f;
+    if (IsKeyDown(KEY_RIGHT)) pos.x += playerSpeed * dt;
+    if (IsKeyDown(KEY_LEFT)) pos.x -= playerSpeed * dt;
 
     pos.x = std::clamp(pos.x, 0.0f,
                        static_cast<float>(gameWidth - textures.player.width));
@@ -61,7 +72,7 @@ int main()
         raylib::Rectangle(textures.background.GetSize()),
         raylib::Rectangle(0, 0, gameWidth, gameHeight), {0, 0}, 0.0f,
         raylib::Color::White().Fade(0.1f));  // 0 = invisible, 1 = full
-    raylib::DrawText("Score:", 10, 10, 20, raylib::Color::RayWhite());
+    raylib::DrawText("Score:", 20, 20, 40, raylib::Color::RayWhite());
     player.draw();
     canvas.EndMode();
 

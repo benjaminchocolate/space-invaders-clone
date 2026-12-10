@@ -1,4 +1,4 @@
-#+TITLE: space-invaders-clone
+#+TITLE: Space Invaders Clone
 
 A Space Invaders-style shooter written in C++23 with [[https://www.raylib.com][raylib]] and [[https://github.com/RobLoach/raylib-cpp][raylib-cpp]], made for WSU CptS 122 Programming Assignment 9. We develop it on Apple Silicon Macs with Nix, and premake generates the Visual Studio solution that it is graded with on Windows.
 

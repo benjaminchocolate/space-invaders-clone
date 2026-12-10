@@ -20,12 +20,18 @@ git ls-files | tree --fromfile --dirsfirst --noreport
 : │   ├── red.png
 : │   └── yellow.png
 : ├── include
+: │   ├── Alien.h
 : │   ├── Entity.h
+: │   ├── Fleet.h
 : │   ├── Laser.h
+: │   ├── Player.h
 : │   └── Sprite.h
 : ├── src
+: │   ├── Alien.cpp
 : │   ├── Entity.cpp
+: │   ├── Fleet.cpp
 : │   ├── Laser.cpp
+: │   ├── Player.cpp
 : │   ├── Sprite.cpp
 : │   └── main.cpp
 : ├── tests

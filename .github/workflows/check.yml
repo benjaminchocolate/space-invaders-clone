@@ -40,3 +40,32 @@ jobs:
       - uses: microsoft/setup-msbuild@v3
       - run: msbuild (Get-ChildItem vs/*.sln*).FullName -m -p:Configuration=${{ matrix.config }} -p:Platform=x64
       - run: bin/${{ matrix.config }}/tests.exe
+
+  # Every push to main replaces the "latest" release with the Visual Studio
+  # solution, once it has built and passed its tests on Windows. The download
+  # link stays the same, so the TA can always grab the current version.
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: release # a newer push waits instead of racing this one
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: vs-solution
+          path: untitled-shooter
+      - run: zip -qr untitled-shooter.zip untitled-shooter
+      - run: |
+          gh release delete latest --cleanup-tag --yes --repo "$GITHUB_REPOSITORY" || true
+          gh release create latest untitled-shooter.zip --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --prerelease --title "Latest build" --notes "$NOTES"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTES: |
+            **For grading:** download `untitled-shooter.zip` below, unzip it, and open `vs/untitled-shooter.slnx` in Visual Studio 2026. Press F5 to build and run the game.
+
+            raylib and raylib-cpp are included in the zip, so nothing else needs to be installed.
+
+            Built from ${{ github.sha }}. Work in progress: this release is replaced on every push to main.

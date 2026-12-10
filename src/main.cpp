@@ -71,7 +71,7 @@ int main()
     textures.background.Draw(
         raylib::Rectangle(textures.background.GetSize()),
         raylib::Rectangle(0, 0, gameWidth, gameHeight), {0, 0}, 0.0f,
-        raylib::Color::White().Fade(0.1f));  // 0 = invisible, 1 = full
+        raylib::Color::White().Fade(0.5f));  // 0 = invisible, 1 = full
     raylib::DrawText("Score:", 20, 20, 40, raylib::Color::RayWhite());
     player.draw();
     canvas.EndMode();

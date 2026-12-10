@@ -22,15 +22,12 @@ int main()
 
   struct Textures
   {
+    raylib::Texture2D background{"assets/background.jpg"};
     raylib::Texture2D green{"assets/green.png"};
     raylib::Texture2D red{"assets/red.png"};
     raylib::Texture2D player{"assets/player.png"};
     raylib::Texture2D yellow{"assets/yellow.png"};
   } textures;
-
-  raylib::Vector2 pos{(screenWidth - textures.player.width) / 2.0f,
-                      screenHeight - textures.player.height - 20.0f};
-  Sprite player(pos, textures.player);
 
   raylib::AudioDevice audio;
 
@@ -38,8 +35,20 @@ int main()
   music.SetVolume(0.8f);
   music.Play();
 
+  raylib::Vector2 pos{(screenWidth - textures.player.width) / 2.0f,
+                      screenHeight - textures.player.height - 20.0f};
+  Sprite player(pos, textures.player);
+
   while (!window.ShouldClose())
   {
+    textures.background.Draw(
+        raylib::Rectangle(textures.background.GetSize()),  // the whole image
+        raylib::Rectangle(0, 0, window.GetWidth(),
+                          window.GetHeight()),  // the whole window
+        {0, 0}, 0.0f,
+        raylib::Color::White().Fade(
+            0.1f));  // 0 = invisible, 1 = full brightness
+
     music.Update();
 
     if (IsKeyDown(KEY_RIGHT)) pos.x += 2.0f;

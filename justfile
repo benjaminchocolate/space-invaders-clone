@@ -19,13 +19,7 @@ fmt:
     treefmt
 
 gen-vs:
-    rm -rf vs vendor
-    mkdir -p vendor/raylib
-    cp -R "$RAYLIB_SRC/src" "$RAYLIB_SRC/LICENSE" vendor/raylib/
-    mkdir -p vendor/raylib-cpp
-    cp -R "$RAYLIB_CPP_SRC/include" "$RAYLIB_CPP_SRC/LICENSE" vendor/raylib-cpp/
-    chmod -R u+w vendor
-    premake5 vs2026 --os=windows
+    gen-vs
 
 windows-check:
     gh workflow run check.yml --ref "$(git branch --show-current)"
